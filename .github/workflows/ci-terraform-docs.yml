@@ -1,0 +1,24 @@
+name: "CI: Terraform docs"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+on:
+  pull_request:
+    paths:
+      - "**.tf"
+      - "**.tfvars"
+      - "**.hcl"
+      - ".terraform.lock.hcl"
+      - "**/terraform/**"
+      # README.md is generated from these, so a prose-only or config-only
+      # edit must run the check too. Without them a stale README ships green.
+      - "_header.md"
+      - "_footer.md"
+      - ".terraform-docs.yml"
+  workflow_call:
+
+jobs:
+  terraform-docs:
+    uses: Coalfire-CF/Actions/.github/workflows/ci-terraform-docs.yml@4bf77d63a87f83265d494f008a5ec01bece2b61a # v1.7.1
