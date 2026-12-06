@@ -1,4 +1,4 @@
-name: Refresh dependabot on PR
+name: "Automation: Dependabot refresh"
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   refresh:
-    uses: Coalfire-CF/Actions/.github/workflows/org-dependabot.yml@72d0360b99f80252dda40f6dfefc252f5a66edb3 # v0.10.0
+    uses: Coalfire-CF/Actions/.github/workflows/automation-dependabot-refresh.yml@4bf77d63a87f83265d494f008a5ec01bece2b61a # v1.7.1
     with:
       head_branch: ${{ github.head_ref || github.ref_name }}  # PR head, or current branch if not a PR
       include_github_actions: "true"
