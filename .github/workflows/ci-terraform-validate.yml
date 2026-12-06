@@ -1,4 +1,4 @@
-name: Org Terraform Validate
+name: "CI: Terraform validate"
 
 permissions:
   contents: write
@@ -6,10 +6,6 @@ permissions:
 
 on:
   pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
     paths:
       - "**.tf"
       - "**.tfvars"
@@ -18,7 +14,8 @@ on:
       - "**/terraform/**"
 
 jobs:
-  create-release:
-    uses: Coalfire-CF/Actions/.github/workflows/org-terraform-validate.yml@72d0360b99f80252dda40f6dfefc252f5a66edb3 # v0.10.0
+  terraform-validate:
+    uses: Coalfire-CF/Actions/.github/workflows/ci-terraform-validate.yml@4bf77d63a87f83265d494f008a5ec01bece2b61a # v1.7.1
     with:
       terraform_version: "1.15.7"
+    secrets: inherit
