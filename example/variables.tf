@@ -1,6 +1,6 @@
 variable "org_id" {
   description = "GCP Organization ID"
-  type = string
+  type        = string
 }
 
 variable "aw_folder_id" {
@@ -42,7 +42,7 @@ variable "project_prefix" {
   description = "project prefix value"
   type        = string
 }
-    
+
 variable "management_services" {
   description = "APIs & Services to enable for management project."
   type        = list(string)
