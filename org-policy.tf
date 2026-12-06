@@ -42,6 +42,6 @@ module "organization_policies_tls_restriction" {
     "TLS_VERSION_1",
     "TLS_VERSION_1_1"
   ]
-  
+
   deny_list_length = 2
 }
